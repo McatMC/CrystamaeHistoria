@@ -1,5 +1,7 @@
 package io.github.sefiraat.crystamaehistoria.magic.spells.tier1;
 
+import io.github.sefiraat.crystamaehistoria.utils.GeneralUtils;
+import io.github.thebusybiscuit.slimefun4.libraries.dough.protection.Interaction;
 import io.github.sefiraat.crystamaehistoria.magic.CastInformation;
 import io.github.sefiraat.crystamaehistoria.magic.spells.core.Spell;
 import io.github.sefiraat.crystamaehistoria.magic.spells.core.SpellCoreBuilder;
@@ -50,7 +52,9 @@ public class TimeDilation extends Spell {
         }
         // Effects
         for (Entity entity : location.getWorld().getNearbyEntities(location, effectRange, effectRange, effectRange)) {
-            if (entity instanceof LivingEntity && entity.getUniqueId() != castInformation.getCaster()) {
+            if (entity instanceof LivingEntity && entity.getUniqueId() != castInformation.getCaster()
+                && GeneralUtils.canAffectEntity(castInformation.getCaster(), entity, Interaction.ATTACK_ENTITY)
+            ) {
                 LivingEntity livingEntity = (LivingEntity) entity;
                 applyNegativeEffects(livingEntity, castInformation);
             }

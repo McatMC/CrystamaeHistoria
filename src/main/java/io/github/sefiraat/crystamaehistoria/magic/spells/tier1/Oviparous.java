@@ -1,5 +1,7 @@
 package io.github.sefiraat.crystamaehistoria.magic.spells.tier1;
 
+import io.github.sefiraat.crystamaehistoria.utils.GeneralUtils;
+import io.github.thebusybiscuit.slimefun4.libraries.dough.protection.Interaction;
 import io.github.sefiraat.crystamaehistoria.magic.CastInformation;
 import io.github.sefiraat.crystamaehistoria.magic.spells.core.Spell;
 import io.github.sefiraat.crystamaehistoria.magic.spells.core.SpellCoreBuilder;
@@ -34,6 +36,9 @@ public class Oviparous extends Spell {
         Location casterLocation = castInformation.getCastLocation();
         double range = getRange(castInformation);
         for (Entity entity : casterLocation.getWorld().getNearbyEntities(casterLocation, range, range, range)) {
+            if (!GeneralUtils.canAffectEntity(castInformation.getCaster(), entity, Interaction.INTERACT_ENTITY)) {
+                continue;
+            }
             Location location = entity.getLocation();
             if (entity instanceof Chicken) {
                 ItemStack itemStack = new ItemStack(Material.EGG);
@@ -49,6 +54,7 @@ public class Oviparous extends Spell {
                 Block block = location.clone().add(0, 0.5, 0).getBlock();
                 if (block.getType() == Material.AIR
                     && block.getRelative(BlockFace.DOWN).getType().isSolid()
+                    && GeneralUtils.hasPermission(castInformation.getCaster(), block, Interaction.PLACE_BLOCK)
                 ) {
                     block.setType(Material.TURTLE_EGG);
                     Particle.DustOptions dustOptions = new Particle.DustOptions(

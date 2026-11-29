@@ -54,8 +54,9 @@ public class EarthNova extends Spell {
     @ParametersAreNonnullByDefault
     public void projectileHit(CastInformation castInformation) {
         for (LivingEntity livingEntity : getTargets(castInformation, getProjectileAoe(castInformation), true)) {
-            GeneralUtils.damageEntity(livingEntity, castInformation.getCaster(), getDamage(castInformation));
-            applyNegativeEffects(livingEntity, castInformation);
+            if (GeneralUtils.damageEntity(livingEntity, castInformation.getCaster(), getDamage(castInformation))) {
+                applyNegativeEffects(livingEntity, castInformation);
+            }
             ParticleUtils.displayParticleEffect(livingEntity, Particle.SPORE_BLOSSOM_AIR, 1, 2);
         }
     }

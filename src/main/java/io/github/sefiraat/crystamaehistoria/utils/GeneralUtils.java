@@ -228,6 +228,16 @@ public final class GeneralUtils {
         }
     }
 
+    /**
+     * 范围法术对实体施加附加效果（点燃、冻结、药水效果、催熟等）前的保护检查。
+     * 玩家一律按 ATTACK_PLAYER（同时要求世界开启 PVP），其他实体按给定的交互类型。
+     */
+    @ParametersAreNonnullByDefault
+    public static boolean canAffectEntity(UUID caster, Entity entity, Interaction nonPlayerInteraction) {
+        final Interaction interaction = entity instanceof Player ? Interaction.ATTACK_PLAYER : nonPlayerInteraction;
+        return hasPermission(caster, entity.getLocation(), interaction);
+    }
+
     @ParametersAreNonnullByDefault
     public static boolean hasPermission(UUID player, Block block, Interaction interaction) {
         return hasPermission(player, block.getLocation(), interaction);

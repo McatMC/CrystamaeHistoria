@@ -1,5 +1,6 @@
 package io.github.sefiraat.crystamaehistoria.magic.spells.tier1;
 
+import io.github.thebusybiscuit.slimefun4.libraries.dough.protection.Interaction;
 import io.github.sefiraat.crystamaehistoria.magic.CastInformation;
 import io.github.sefiraat.crystamaehistoria.magic.spells.core.Spell;
 import io.github.sefiraat.crystamaehistoria.magic.spells.core.SpellCoreBuilder;
@@ -60,7 +61,9 @@ public class Tempest extends Spell {
     @ParametersAreNonnullByDefault
     public void beforeProjectileHit(CastInformation castInformation) {
         for (LivingEntity livingEntity : getTargets(castInformation, getProjectileAoe(castInformation), true)) {
-            livingEntity.setFireTicks(40);
+            if (GeneralUtils.canAffectEntity(castInformation.getCaster(), livingEntity, Interaction.ATTACK_ENTITY)) {
+                livingEntity.setFireTicks(40);
+            }
         }
     }
 

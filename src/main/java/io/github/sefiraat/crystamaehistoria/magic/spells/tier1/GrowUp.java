@@ -1,5 +1,7 @@
 package io.github.sefiraat.crystamaehistoria.magic.spells.tier1;
 
+import io.github.sefiraat.crystamaehistoria.utils.GeneralUtils;
+import io.github.thebusybiscuit.slimefun4.libraries.dough.protection.Interaction;
 import io.github.sefiraat.crystamaehistoria.magic.CastInformation;
 import io.github.sefiraat.crystamaehistoria.magic.spells.core.Spell;
 import io.github.sefiraat.crystamaehistoria.magic.spells.core.SpellCoreBuilder;
@@ -30,6 +32,9 @@ public class GrowUp extends Spell {
         Location casterLocation = castInformation.getCastLocation();
         double range = getRange(castInformation);
         for (Entity entity : casterLocation.getWorld().getNearbyEntities(casterLocation, range, range, range)) {
+            if (!GeneralUtils.canAffectEntity(castInformation.getCaster(), entity, Interaction.INTERACT_ENTITY)) {
+                continue;
+            }
             if (entity instanceof Ageable) {
                 Ageable ageable = (Ageable) entity;
                 if (!ageable.isAdult()) {

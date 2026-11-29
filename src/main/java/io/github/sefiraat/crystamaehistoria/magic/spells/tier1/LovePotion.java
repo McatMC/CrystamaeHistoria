@@ -1,5 +1,7 @@
 package io.github.sefiraat.crystamaehistoria.magic.spells.tier1;
 
+import io.github.sefiraat.crystamaehistoria.utils.GeneralUtils;
+import io.github.thebusybiscuit.slimefun4.libraries.dough.protection.Interaction;
 import io.github.sefiraat.crystamaehistoria.magic.CastInformation;
 import io.github.sefiraat.crystamaehistoria.magic.spells.core.Spell;
 import io.github.sefiraat.crystamaehistoria.magic.spells.core.SpellCoreBuilder;
@@ -30,7 +32,9 @@ public class LovePotion extends Spell {
         double range = getRange(castInformation);
         for (Entity entity : casterLocation.getWorld().getNearbyEntities(casterLocation, range, range, range, Breedable.class::isInstance)) {
             Animals animals = (Animals) entity;
-            if (animals.isAdult() && animals.canBreed()) {
+            if (animals.isAdult() && animals.canBreed()
+                && GeneralUtils.canAffectEntity(castInformation.getCaster(), entity, Interaction.INTERACT_ENTITY)
+            ) {
                 animals.setLoveModeTicks(120);
                 ParticleUtils.displayParticleEffect(entity, Particle.HEART, 1, 5);
             }

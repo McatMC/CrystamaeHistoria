@@ -1,5 +1,6 @@
 package io.github.sefiraat.crystamaehistoria.magic.spells.tier1;
 
+import io.github.thebusybiscuit.slimefun4.libraries.dough.protection.Interaction;
 import io.github.sefiraat.crystamaehistoria.magic.CastInformation;
 import io.github.sefiraat.crystamaehistoria.magic.spells.core.Spell;
 import io.github.sefiraat.crystamaehistoria.magic.spells.core.SpellCoreBuilder;
@@ -70,7 +71,9 @@ public class RainOfFire extends Spell {
     @ParametersAreNonnullByDefault
     public void beforeProjectileHits(CastInformation castInformation) {
         for (LivingEntity livingEntity : getTargets(castInformation, getProjectileAoe(castInformation), true)) {
-            livingEntity.setFireTicks(80);
+            if (GeneralUtils.canAffectEntity(castInformation.getCaster(), livingEntity, Interaction.ATTACK_ENTITY)) {
+                livingEntity.setFireTicks(80);
+            }
         }
     }
 

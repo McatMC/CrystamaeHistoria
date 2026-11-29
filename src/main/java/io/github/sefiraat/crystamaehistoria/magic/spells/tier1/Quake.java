@@ -52,8 +52,9 @@ public class Quake extends Spell {
         for (Entity entity : castLocation.getWorld().getNearbyEntities(castLocation, range, 2, range)) {
             if (entity instanceof LivingEntity && entity.getUniqueId() != castInformation.getCaster()) {
                 LivingEntity livingEntity = (LivingEntity) entity;
-                applyNegativeEffects(livingEntity, castInformation);
-                GeneralUtils.damageEntity(livingEntity, castInformation.getCaster(), getDamage(castInformation));
+                if (GeneralUtils.damageEntity(livingEntity, castInformation.getCaster(), getDamage(castInformation))) {
+                    applyNegativeEffects(livingEntity, castInformation);
+                }
             }
         }
     }

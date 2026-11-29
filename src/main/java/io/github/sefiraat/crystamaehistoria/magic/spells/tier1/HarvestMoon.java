@@ -1,5 +1,7 @@
 package io.github.sefiraat.crystamaehistoria.magic.spells.tier1;
 
+import io.github.sefiraat.crystamaehistoria.utils.GeneralUtils;
+import io.github.thebusybiscuit.slimefun4.libraries.dough.protection.Interaction;
 import io.github.sefiraat.crystamaehistoria.magic.CastInformation;
 import io.github.sefiraat.crystamaehistoria.magic.spells.core.Spell;
 import io.github.sefiraat.crystamaehistoria.magic.spells.core.SpellCoreBuilder;
@@ -46,8 +48,10 @@ public class HarvestMoon extends Spell {
         for (int i = 0; i < castInformation.getStaveLevel() * 3; i++) {
             final int x = ThreadLocalRandom.current().nextInt((int) -range, (int) range);
             final int z = ThreadLocalRandom.current().nextInt((int) -range, (int) range);
-            final Block potentialBlock = location.add(x, 0, z).getBlock();
-            if (Tag.CROPS.isTagged(potentialBlock.getType())) {
+            final Block potentialBlock = location.clone().add(x, 0, z).getBlock();
+            if (Tag.CROPS.isTagged(potentialBlock.getType())
+                && GeneralUtils.hasPermission(castInformation.getCaster(), potentialBlock, Interaction.BREAK_BLOCK)
+            ) {
                 potentialBlock.applyBoneMeal(BlockFace.UP);
             }
         }
