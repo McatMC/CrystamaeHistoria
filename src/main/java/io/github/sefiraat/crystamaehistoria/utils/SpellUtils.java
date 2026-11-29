@@ -17,6 +17,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.FallingBlock;
+import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.Fireball;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Projectile;
@@ -136,6 +137,10 @@ public class SpellUtils {
 
         projectile.setShooter(Bukkit.getPlayer(castInformation.getCaster()));
         projectile.setBounce(false);
+        if (projectile instanceof AbstractArrow) {
+            // setShooter(玩家) 会把 pickup 改成 ALLOWED，魔法箭不应可被拾取
+            ((AbstractArrow) projectile).setPickupStatus(AbstractArrow.PickupStatus.DISALLOWED);
+        }
         if (projectile instanceof Fireball) {
             Fireball fireball = (Fireball) projectile;
             fireball.setIsIncendiary(false);
