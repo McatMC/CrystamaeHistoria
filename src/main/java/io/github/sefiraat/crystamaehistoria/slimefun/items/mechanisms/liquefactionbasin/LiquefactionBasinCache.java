@@ -244,6 +244,11 @@ public class LiquefactionBasinCache extends DisplayStandHolder {
 
     private void processChargedPlate(Item item, ChargedPlate plate) {
         final ItemStack itemStack = item.getItemStack();
+        if (itemStack.getAmount() > 1) {
+            // 堆叠的充能法术板会整组一起充能（每块都加满整池），只接受单块
+            rejectItem(item);
+            return;
+        }
         final ItemMeta itemMeta = itemStack.getItemMeta();
         final InstancePlate instancePlate = DataTypeMethods.getCustom(
             itemMeta,

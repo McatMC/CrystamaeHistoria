@@ -132,6 +132,7 @@ public class StaveConfigurator extends MenuBlock {
                 final InstanceStave staveInstance = new InstanceStave(stave);
                 final ItemMeta staveMeta = stave.getItemMeta();
                 rejectInvalid(blockMenu);
+                splitStackedPlates(blockMenu);
                 for (SpellSlot spellSlot : SpellSlot.getCashedValues()) {
                     final ItemStack plate = blockMenu.getItemInSlot(getSlot(spellSlot));
                     if (plate != null && SlimefunItem.getByItem(plate) instanceof ChargedPlate) {
@@ -177,6 +178,26 @@ public class StaveConfigurator extends MenuBlock {
             final SlimefunItem slimefunItem = SlimefunItem.getByItem(itemStack);
             if (!(slimefunItem instanceof ChargedPlate)) {
                 blockMenu.dropItems(blockMenu.getLocation(), slot);
+            }
+        }
+    }
+
+    /**
+     * 每个法术槽只会读取一块法术板，随后 clearPlates 清空整格；
+     * 堆叠放入时把多余的法术板掉出来，避免被一起清掉。
+     */
+    @ParametersAreNonnullByDefault
+    private void splitStackedPlates(BlockMenu blockMenu) {
+        for (int slot : PLATE_SLOTS) {
+            final ItemStack itemStack = blockMenu.getItemInSlot(slot);
+            if (itemStack != null && itemStack.getAmount() > 1) {
+                final ItemStack extra = itemStack.clone();
+                extra.setAmount(itemStack.getAmount() - 1);
+                final ItemStack single = itemStack.clone();
+                single.setAmount(1);
+                blockMenu.replaceExistingItem(slot, single);
+                final Location location = blockMenu.getLocation().clone().add(0.5, 1.2, 0.5);
+                location.getWorld().dropItemNaturally(location, extra);
             }
         }
     }
