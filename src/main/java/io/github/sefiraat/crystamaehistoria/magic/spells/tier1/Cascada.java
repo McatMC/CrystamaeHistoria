@@ -8,7 +8,6 @@ import io.github.sefiraat.crystamaehistoria.slimefun.items.mechanisms.liquefacti
 import io.github.sefiraat.crystamaehistoria.stories.definition.StoryType;
 import io.github.sefiraat.crystamaehistoria.utils.GeneralUtils;
 import io.github.sefiraat.crystamaehistoria.utils.SpellUtils;
-import io.github.thebusybiscuit.slimefun4.libraries.dough.protection.Interaction;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -61,7 +60,7 @@ public class Cascada extends Spell {
                         y + location.getBlockY(),
                         z + location.getBlockZ()
                     );
-                    if (!blocks.contains(block) && GeneralUtils.hasPermission(caster, block, Interaction.BREAK_BLOCK)) {
+                    if (!blocks.contains(block) && GeneralUtils.blockCanBeBroken(caster, block)) {
                         blocks.add(block);
                     }
                 }

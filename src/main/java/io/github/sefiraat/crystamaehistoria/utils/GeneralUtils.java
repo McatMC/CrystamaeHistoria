@@ -1,6 +1,7 @@
 package io.github.sefiraat.crystamaehistoria.utils;
 
 import io.github.sefiraat.crystamaehistoria.CrystamaeHistoria;
+import com.xzavier0722.mc.plugin.slimefun4.storage.util.StorageCacheUtils;
 import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
 import io.github.thebusybiscuit.slimefun4.libraries.dough.blocks.BlockPosition;
 import io.github.thebusybiscuit.slimefun4.libraries.dough.collections.Pair;
@@ -198,6 +199,7 @@ public final class GeneralUtils {
     public static boolean blockCanBeBroken(UUID caster, Block block) {
         return hasPermission(caster, block, Interaction.BREAK_BLOCK)
             && !BlockStorage.hasBlockInfo(block)
+            && !StorageCacheUtils.hasSlimefunBlock(block.getLocation())
             && !(block.getState() instanceof TileState)
             && block.getType().getHardness() != -1
             && !block.getType().isAir();
