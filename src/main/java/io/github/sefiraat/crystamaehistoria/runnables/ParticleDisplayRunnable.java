@@ -16,10 +16,10 @@ public class ParticleDisplayRunnable extends BukkitRunnable {
     public void run() {
         for (Player player : Bukkit.getServer().getOnlinePlayers()) {
             final SlimefunItem item = SlimefunItem.getByItem(player.getInventory().getItemInMainHand());
-            final Block block = player.getLocation().getBlock();
             if (!(item instanceof LuminescenceScoop)) {
-                return;
+                continue;
             }
+            final Block block = player.getLocation().getBlock();
             for (int x = -5; x < 6; x++) {
                 for (int y = -5; y < 6; y++) {
                     for (int z = -5; z < 6; z++) {
