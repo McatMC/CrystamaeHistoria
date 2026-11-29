@@ -16,6 +16,7 @@ import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.util.BoundingBox;
 
+import javax.annotation.Nullable;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -28,6 +29,9 @@ public class SpellMemory {
     private final Map<MagicProjectile, Pair<CastInformation, Long>> projectileMap = new HashMap<>();
     @Getter
     private final Map<MagicFallingBlock, Pair<CastInformation, Long>> fallingBlockMap = new HashMap<>();
+    // 以实体 UUID 为键的索引，命中事件 O(1) 查找（原先对整张表 stream().filter，O(n²)）
+    private final Map<UUID, MagicProjectile> projectileIndex = new HashMap<>();
+    private final Map<UUID, MagicFallingBlock> fallingBlockIndex = new HashMap<>();
     @Getter
     private final Map<UUID, Pair<CastInformation, Long>> strikeMap = new HashMap<>();
     @Getter
@@ -61,10 +65,12 @@ public class SpellMemory {
         // Clear all projectiles created from spells
         removeProjectiles(true);
         projectileMap.clear();
+        projectileIndex.clear();
 
         // Clear all projectiles created from spells
         removeFallingBlocks(true);
         fallingBlockMap.clear();
+        fallingBlockIndex.clear();
 
         // Clear all spawned entities created from spells
         removeEntities(true);
@@ -102,6 +108,36 @@ public class SpellMemory {
         removeSleepingBags();
         sleepingBags.clear();
 
+    }
+
+    public void addProjectile(MagicProjectile magicProjectile, Pair<CastInformation, Long> value) {
+        projectileMap.put(magicProjectile, value);
+        projectileIndex.put(magicProjectile.getProjectileUUID(), magicProjectile);
+    }
+
+    public void forgetProjectile(MagicProjectile magicProjectile) {
+        projectileMap.remove(magicProjectile);
+        projectileIndex.remove(magicProjectile.getProjectileUUID());
+    }
+
+    @Nullable
+    public MagicProjectile findProjectile(UUID entityUuid) {
+        return projectileIndex.get(entityUuid);
+    }
+
+    public void addFallingBlock(MagicFallingBlock magicFallingBlock, Pair<CastInformation, Long> value) {
+        fallingBlockMap.put(magicFallingBlock, value);
+        fallingBlockIndex.put(magicFallingBlock.getFallingBlockUUID(), magicFallingBlock);
+    }
+
+    public void forgetFallingBlock(MagicFallingBlock magicFallingBlock) {
+        fallingBlockMap.remove(magicFallingBlock);
+        fallingBlockIndex.remove(magicFallingBlock.getFallingBlockUUID());
+    }
+
+    @Nullable
+    public MagicFallingBlock findFallingBlock(UUID entityUuid) {
+        return fallingBlockIndex.get(entityUuid);
     }
 
     public void removeProjectiles(boolean forceRemoveAll) {

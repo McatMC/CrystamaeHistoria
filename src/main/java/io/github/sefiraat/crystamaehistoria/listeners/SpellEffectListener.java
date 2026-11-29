@@ -33,7 +33,6 @@ import org.bukkit.event.weather.LightningStrikeEvent;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 public class SpellEffectListener implements Listener {
@@ -41,16 +40,12 @@ public class SpellEffectListener implements Listener {
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onProjectileHit(ProjectileHitEvent event) {
         final Projectile projectile = event.getEntity();
-        final Optional<MagicProjectile> optionalMagicProjectile = CrystamaeHistoria.getProjectileMap().keySet()
-            .stream()
-            .filter(magicProjectile1 -> magicProjectile1.matches(projectile))
-            .findFirst();
+        final MagicProjectile magicProjectile = CrystamaeHistoria.getSpellMemory().findProjectile(projectile.getUniqueId());
 
-        if (!optionalMagicProjectile.isPresent()) {
+        if (magicProjectile == null) {
             return;
         }
 
-        final MagicProjectile magicProjectile = optionalMagicProjectile.get();
         final CastInformation castInfo = CrystamaeHistoria.getProjectileCastInfo(magicProjectile);
         final Entity hitEntity = event.getHitEntity();
 
@@ -90,16 +85,12 @@ public class SpellEffectListener implements Listener {
         final Entity entity = event.getEntity();
 
         if (entity instanceof FallingBlock) {
-            final Optional<MagicFallingBlock> optionalMagicFallingBlock = CrystamaeHistoria.getFallingBlockMap().keySet()
-                .stream()
-                .filter(magicFallingBlock -> magicFallingBlock.matches((FallingBlock) entity))
-                .findFirst();
+            final MagicFallingBlock magicFallingBlock = CrystamaeHistoria.getSpellMemory().findFallingBlock(entity.getUniqueId());
 
-            if (!optionalMagicFallingBlock.isPresent()) {
+            if (magicFallingBlock == null) {
                 return;
             }
 
-            final MagicFallingBlock magicFallingBlock = optionalMagicFallingBlock.get();
             final CastInformation castInfo = CrystamaeHistoria.getFallingBlockCastInfo(magicFallingBlock);
 
             event.setCancelled(true);

@@ -150,7 +150,7 @@ public class SpellUtils {
         if (tickConsumer != null) {
             magicProjectile.setConsumer(tickConsumer);
         }
-        CrystamaeHistoria.getProjectileMap().put(magicProjectile, new Pair<>(castInformation, System.currentTimeMillis() + duration));
+        CrystamaeHistoria.getSpellMemory().addProjectile(magicProjectile, new Pair<>(castInformation, System.currentTimeMillis() + duration));
         return magicProjectile;
     }
 
@@ -204,7 +204,7 @@ public class SpellUtils {
         final FallingBlock fallingBlock = location.getWorld().spawnFallingBlock(location, material.createBlockData());
         final MagicFallingBlock magicFallingBlock = new MagicFallingBlock(fallingBlock);
 
-        CrystamaeHistoria.getFallingBlockMap().put(magicFallingBlock, new Pair<>(castInformation, System.currentTimeMillis() + duration));
+        CrystamaeHistoria.getSpellMemory().addFallingBlock(magicFallingBlock, new Pair<>(castInformation, System.currentTimeMillis() + duration));
         return magicFallingBlock;
     }
 }
