@@ -1,11 +1,11 @@
 package io.github.sefiraat.crystamaehistoria.magic.spells.tier1;
 
-import io.github.sefiraat.crystamaehistoria.CrystamaeHistoria;
 import io.github.sefiraat.crystamaehistoria.magic.CastInformation;
 import io.github.sefiraat.crystamaehistoria.magic.spells.core.Spell;
 import io.github.sefiraat.crystamaehistoria.magic.spells.core.SpellCoreBuilder;
 import io.github.sefiraat.crystamaehistoria.slimefun.items.mechanisms.liquefactionbasin.RecipeSpell;
 import io.github.sefiraat.crystamaehistoria.stories.definition.StoryType;
+import io.github.sefiraat.crystamaehistoria.utils.GeneralUtils;
 import io.github.sefiraat.crystamaehistoria.utils.ParticleUtils;
 import org.bukkit.Color;
 import org.bukkit.Location;
@@ -18,7 +18,6 @@ import org.bukkit.inventory.ItemStack;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import javax.annotation.ParametersAreNonnullByDefault;
-import java.util.List;
 
 public class Compass extends Spell {
 
@@ -45,8 +44,8 @@ public class Compass extends Spell {
                 );
             } else {
                 final Location foundBlockLocation = foundBlock.getLocation().add(0.5, 0.5, 0.5);
-                final List<Integer> list = (List<Integer>) CrystamaeHistoria.getConfigManager().getBlockColors().getList(material.name());
-                final Color color = Color.fromRGB(list.get(0), list.get(1), list.get(2));
+                final Color blockColor = GeneralUtils.getBlockColor(material);
+                final Color color = blockColor == null ? Color.WHITE : blockColor;
                 final Particle.DustOptions dustOptionsToBlock = new Particle.DustOptions(color, 1);
                 ParticleUtils.drawLine(dustOptionsToBlock, location, foundBlockLocation, 0.2);
             }

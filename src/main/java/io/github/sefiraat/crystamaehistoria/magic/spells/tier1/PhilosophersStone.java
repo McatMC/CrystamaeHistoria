@@ -1,6 +1,5 @@
 package io.github.sefiraat.crystamaehistoria.magic.spells.tier1;
 
-import io.github.sefiraat.crystamaehistoria.CrystamaeHistoria;
 import io.github.sefiraat.crystamaehistoria.magic.CastInformation;
 import io.github.sefiraat.crystamaehistoria.magic.spells.core.Spell;
 import io.github.sefiraat.crystamaehistoria.magic.spells.core.SpellCoreBuilder;
@@ -9,7 +8,6 @@ import io.github.sefiraat.crystamaehistoria.stories.definition.StoryType;
 import io.github.sefiraat.crystamaehistoria.utils.CrystaTag;
 import io.github.sefiraat.crystamaehistoria.utils.GeneralUtils;
 import io.github.sefiraat.crystamaehistoria.utils.ParticleUtils;
-import io.github.thebusybiscuit.slimefun4.libraries.dough.protection.Interaction;
 import io.github.thebusybiscuit.slimefun4.utils.tags.SlimefunTag;
 import org.bukkit.Color;
 import org.bukkit.Location;
@@ -58,10 +56,7 @@ public class PhilosophersStone extends Spell {
     public void cast(CastInformation castInformation) {
         final Player player = castInformation.getCasterAsPlayer();
         final Block block = player.getTargetBlockExact((int) getRange(castInformation));
-        if (GeneralUtils.hasPermission(player, block, Interaction.BREAK_BLOCK)
-            && block.getType().getHardness() != -1
-            && !block.getType().isAir()
-        ) {
+        if (block != null && GeneralUtils.blockCanBeBroken(player.getUniqueId(), block)) {
             final Location location = block.getLocation();
             final int random = ThreadLocalRandom.current().nextInt(100);
             Material material;
@@ -72,8 +67,11 @@ public class PhilosophersStone extends Spell {
             } else {
                 material = MATERIALS_COMMON.get(ThreadLocalRandom.current().nextInt(0, MATERIALS_COMMON.size()));
             }
-            final List<Integer> list = (List<Integer>) CrystamaeHistoria.getConfigManager().getBlockColors().getList(material.name());
-            final Color color = Color.fromRGB(list.get(0), list.get(1), list.get(2));
+            final Color color = GeneralUtils.getBlockColor(material);
+            if (color == null) {
+                // block_colors.yml 缺失/为空时保持原有行为：不转换方块（原先这里会 NPE）
+                return;
+            }
             final Particle.DustOptions dustOptionsToBlock = new Particle.DustOptions(color, 1);
             ParticleUtils.drawCube(dustOptionsToBlock, location, location.clone().add(1, 1, 1), 0.25);
             block.setType(material);

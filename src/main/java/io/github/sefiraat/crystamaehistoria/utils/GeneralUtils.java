@@ -10,6 +10,7 @@ import io.github.thebusybiscuit.slimefun4.libraries.dough.protection.Interaction
 import lombok.experimental.UtilityClass;
 import me.mrCookieSlime.Slimefun.api.BlockStorage;
 import org.bukkit.Bukkit;
+import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.OfflinePlayer;
@@ -31,6 +32,7 @@ import org.bukkit.util.Vector;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import javax.annotation.ParametersAreNonnullByDefault;
+import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -203,6 +205,27 @@ public final class GeneralUtils {
             && !(block.getState() instanceof TileState)
             && block.getType().getHardness() != -1
             && !block.getType().isAir();
+    }
+
+    /**
+     * 从 block_colors.yml 读取方块颜色；文件缺失、为空或该材质没有条目时返回 null。
+     */
+    @Nullable
+    @ParametersAreNonnullByDefault
+    public static Color getBlockColor(Material material) {
+        final List<?> list = CrystamaeHistoria.getConfigManager().getBlockColors().getList(material.name());
+        if (list == null || list.size() < 3) {
+            return null;
+        }
+        try {
+            return Color.fromRGB(
+                ((Number) list.get(0)).intValue(),
+                ((Number) list.get(1)).intValue(),
+                ((Number) list.get(2)).intValue()
+            );
+        } catch (ClassCastException | IllegalArgumentException e) {
+            return null;
+        }
     }
 
     @ParametersAreNonnullByDefault
