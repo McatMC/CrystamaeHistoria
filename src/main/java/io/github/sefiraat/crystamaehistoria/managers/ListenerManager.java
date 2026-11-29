@@ -17,6 +17,7 @@ import io.github.sefiraat.crystamaehistoria.listeners.RefractingLensListener;
 import io.github.sefiraat.crystamaehistoria.listeners.SatchelListener;
 import io.github.sefiraat.crystamaehistoria.listeners.SpellCastListener;
 import io.github.sefiraat.crystamaehistoria.listeners.SpellEffectListener;
+import io.github.sefiraat.crystamaehistoria.listeners.TemporaryEntityCleanupListener;
 import io.github.sefiraat.crystamaehistoria.listeners.ThaumaturgicSaltsListener;
 import org.bukkit.event.Listener;
 
@@ -40,6 +41,7 @@ public class ListenerManager {
         addListener(new PoseChangerListener());
         addListener(new PhilosophersSprayListener());
         addListener(new MiscListener());
+        addListener(new TemporaryEntityCleanupListener());
     }
 
     private void addListener(Listener listener) {

@@ -71,6 +71,7 @@ public final class Keys {
     public static final NamespacedKey PDC_IS_WEATHER_WITHER = newKey("weather");
     public static final NamespacedKey PDC_IS_SPAWN_OWNER = newKey("owner");
     public static final NamespacedKey PDC_IS_DISPLAY_ITEM = newKey("di");
+    public static final NamespacedKey PDC_IS_MAGIC_TEMPORARY = newKey("m_tmp");
 
     // Chunk Storage
     public static final NamespacedKey RESOLUTION_CRYSTAL_MAP = newKey("c_r_c");

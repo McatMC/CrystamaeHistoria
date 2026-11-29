@@ -120,6 +120,16 @@ public class SpellMemory {
         projectileIndex.remove(magicProjectile.getProjectileUUID());
     }
 
+    public boolean isActiveSummon(UUID entityUuid) {
+        final long now = System.currentTimeMillis();
+        for (Map.Entry<MagicSummon, Long> entry : summonedEntities.entrySet()) {
+            if (entry.getKey().getMobUUID().equals(entityUuid)) {
+                return entry.getValue() >= now;
+            }
+        }
+        return false;
+    }
+
     @Nullable
     public MagicProjectile findProjectile(UUID entityUuid) {
         return projectileIndex.get(entityUuid);
@@ -141,6 +151,8 @@ public class SpellMemory {
     }
 
     public void removeProjectiles(boolean forceRemoveAll) {
+        // 过期时实体若在未加载区块里，kill() 找不到实体只能删表项；
+        // 残留实体带 PDC_IS_MAGIC_TEMPORARY 标记，由 TemporaryEntityCleanupListener 在区块重新加载时清除
         Set<MagicProjectile> set = new HashSet<>(projectileMap.keySet());
         for (MagicProjectile magicProjectile : set) {
             long expiry = projectileMap.get(magicProjectile).getSecondValue();
@@ -164,11 +176,13 @@ public class SpellMemory {
         Set<MagicSummon> set = new HashSet<>(CrystamaeHistoria.getSummonedEntityMap().keySet());
         for (MagicSummon magicSummon : set) {
             long expiry = summonedEntities.get(magicSummon);
-            if (System.currentTimeMillis() > expiry || magicSummon.getMob() == null || forceRemoveAll) {
+            if (System.currentTimeMillis() > expiry || forceRemoveAll) {
                 magicSummon.kill();
-            } else {
+            } else if (magicSummon.getMob() != null) {
                 magicSummon.run();
             }
+            // 未过期但找不到实体（区块已卸载或已死亡）：保留表项直到过期，
+            // 过期后残留实体由 TemporaryEntityCleanupListener 在区块加载时清除
         }
     }
 

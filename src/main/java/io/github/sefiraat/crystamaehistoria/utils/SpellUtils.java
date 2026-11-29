@@ -1,5 +1,6 @@
 package io.github.sefiraat.crystamaehistoria.utils;
 
+import io.github.thebusybiscuit.slimefun4.libraries.dough.data.persistent.PersistentDataAPI;
 import com.destroystokyo.paper.entity.ai.MobGoals;
 import io.github.sefiraat.crystamaehistoria.CrystamaeHistoria;
 import io.github.sefiraat.crystamaehistoria.magic.CastInformation;
@@ -135,6 +136,7 @@ public class SpellUtils {
         final Projectile projectile = (Projectile) location.getWorld().spawnEntity(location, entityType);
         final MagicProjectile magicProjectile = new MagicProjectile(projectile);
 
+        PersistentDataAPI.setBoolean(projectile, Keys.PDC_IS_MAGIC_TEMPORARY, true);
         projectile.setShooter(Bukkit.getPlayer(castInformation.getCaster()));
         projectile.setBounce(false);
         if (projectile instanceof AbstractArrow) {
@@ -203,6 +205,7 @@ public class SpellUtils {
     ) {
         final FallingBlock fallingBlock = location.getWorld().spawnFallingBlock(location, material.createBlockData());
         final MagicFallingBlock magicFallingBlock = new MagicFallingBlock(fallingBlock);
+        PersistentDataAPI.setBoolean(fallingBlock, Keys.PDC_IS_MAGIC_TEMPORARY, true);
 
         CrystamaeHistoria.getSpellMemory().addFallingBlock(magicFallingBlock, new Pair<>(castInformation, System.currentTimeMillis() + duration));
         return magicFallingBlock;
