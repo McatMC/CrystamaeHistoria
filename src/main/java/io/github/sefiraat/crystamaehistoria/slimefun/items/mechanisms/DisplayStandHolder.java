@@ -8,6 +8,7 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.entity.ArmorStand;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 
 import javax.annotation.ParametersAreNonnullByDefault;
@@ -21,8 +22,20 @@ public abstract class DisplayStandHolder extends AbstractCache {
 
     @Override
     public void kill(Location location) {
+        // 必须在 super.kill 清掉 BlockStorage 之前取盔甲架 UUID；
+        // 否则 getDisplayStand() 找不到 ch_display_stand，会新生成一个再删掉，原盔甲架永久残留（#125）
+        final String uuidString = BlockStorage.getLocationInfo(location, "ch_display_stand");
+        if (uuidString != null) {
+            try {
+                final Entity stand = Bukkit.getEntity(UUID.fromString(uuidString));
+                if (stand != null) {
+                    stand.remove();
+                }
+            } catch (IllegalArgumentException ignored) {
+                // UUID 格式损坏，忽略
+            }
+        }
         super.kill(location);
-        getDisplayStand().remove();
     }
 
     protected World getWorld() {
