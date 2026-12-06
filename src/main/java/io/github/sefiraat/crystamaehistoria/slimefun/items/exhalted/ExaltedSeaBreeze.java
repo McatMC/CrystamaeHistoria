@@ -43,7 +43,7 @@ public class ExaltedSeaBreeze extends ExaltedItem {
         for (int i = 0; i < 4; i++) {
             final int x = ThreadLocalRandom.current().nextInt(-5, 6);
             final int z = ThreadLocalRandom.current().nextInt(-5, 6);
-            Block block = location.add(x, -1.5, z).getBlock();
+            Block block = location.clone().add(x, -1.5, z).getBlock();
             Material material = MATERIAL_MAP.get(block.getType());
             if (material != null) {
                 block.setType(material);

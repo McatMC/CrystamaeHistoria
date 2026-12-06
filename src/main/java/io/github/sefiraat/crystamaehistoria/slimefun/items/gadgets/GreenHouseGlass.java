@@ -53,7 +53,7 @@ public class GreenHouseGlass extends TickingBlockNoGui {
 
     @Override
     protected void onTick(@Nonnull Block block, @Nonnull SlimefunItem slimefunItem, @Nonnull Config config) {
-        if (!GeneralUtils.testChance(this.rate, 100) || TimePeriod.isLight(block.getWorld())) {
+        if (!GeneralUtils.testChance(this.rate, 100) || !TimePeriod.isLight(block.getWorld())) {
             return;
         }
 

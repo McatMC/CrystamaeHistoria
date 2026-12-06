@@ -342,6 +342,7 @@ public class Uniques {
 
         LiquefactionBasinCache.addCraftingRecipe(spellTrophy, spellTrophyRecipe);
         LiquefactionBasinCache.addCraftingRecipe(storyTrophy, storyTrophyRecipe);
+        LiquefactionBasinCache.addCraftingRecipe(gildingTrophy, gildedTrophyRecipe);
         LiquefactionBasinCache.addCraftingRecipe(christmasTrophy, christmasTrophyRecipe);
         LiquefactionBasinCache.addCraftingRecipe(valentinesTrophy, valentinesTrophyRecipe);
         LiquefactionBasinCache.addCraftingRecipe(tenthAnniversaryTrophy, anniversaryTrophyRecipe);
@@ -349,7 +350,7 @@ public class Uniques {
         LiquefactionBasinCache.addCraftingRecipe(birthdayTrophyCheesy, birthdayTrophyCheesyRecipe);
         LiquefactionBasinCache.addCraftingRecipe(birthdayTrophyBWhite, birthdayTrophyBWhiteRecipe);
         LiquefactionBasinCache.addCraftingRecipe(birthdayTrophyDecoy, birthdayTrophyDecoyRecipe);
-        LiquefactionBasinCache.addCraftingRecipe(valentinesTrophy, birthdayTrophyOddishRecipe);
+        LiquefactionBasinCache.addCraftingRecipe(birthdayTrophyOddish, birthdayTrophyOddishRecipe);
     }
 
     private static boolean isMaxStoryRank(@Nonnull Player player) {
@@ -368,9 +369,9 @@ public class Uniques {
         final LocalDate now = LocalDate.now();
         final int year = now.getYear();
         final LocalDate start = LocalDate.of(year, 12, 20);
-        final LocalDate end = LocalDate.of(year + 1, 1, 5);
+        final LocalDate end = LocalDate.of(year, 1, 5);
 
-        return now.isAfter(start) && now.isBefore(end);
+        return now.isAfter(start) || now.isBefore(end);
     }
 
     private static boolean isBirthdayCheesy(@Nonnull Player player) {

@@ -9,6 +9,8 @@ import org.bukkit.DyeColor;
 import org.bukkit.Material;
 import org.bukkit.Tag;
 import org.bukkit.block.Block;
+import org.bukkit.block.BlockState;
+import org.bukkit.block.data.Directional;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Axolotl;
 import org.bukkit.entity.Entity;
@@ -135,8 +137,14 @@ public interface MagicPaintbrush {
         } else if (Tag.SHULKER_BOXES.isTagged(material)
             && block.getType() != profile.getMaterialShulker()
         ) {
-            block.setType(profile.getMaterialShulker());
-            return true;
+            // Changing the live block type discards its block entity. Update the full
+            // snapshot instead, retaining contents, custom data, name, lock and facing.
+            final BlockState state = block.getState();
+            final Directional original = (Directional) state.getBlockData();
+            final Directional painted = (Directional) profile.getMaterialShulker().createBlockData();
+            painted.setFacing(original.getFacing());
+            state.setBlockData(painted);
+            return state.update(true, false);
         }
 
         return false;

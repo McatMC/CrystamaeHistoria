@@ -1588,7 +1588,8 @@ public class CrystaStacks {
             "在该方块下的作物生长会变快",
             "仅主世界白天时有效",
             "",
-            ThemeType.CLICK_INFO.getColor() + "速度: " + ThemeType.PASSIVE.getColor() + "5 倍"
+            ThemeType.CLICK_INFO.getColor() + "每周期促生概率: " + ThemeType.PASSIVE.getColor() + "5%",
+            "命中时，下方目标作物生长 1 级"
         );
 
         GREEN_HOUSE_GLASS_FOCUSED = ThemeType.themedSlimefunItemStack(
@@ -1599,7 +1600,8 @@ public class CrystaStacks {
             "在该方块下的作物生长会变快",
             "仅主世界白天时有效",
             "",
-            ThemeType.CLICK_INFO.getColor() + "速度: " + ThemeType.PASSIVE.getColor() + "10 倍"
+            ThemeType.CLICK_INFO.getColor() + "每周期促生概率: " + ThemeType.PASSIVE.getColor() + "10%",
+            "命中时，下方目标作物生长 1 级"
         );
 
         GREEN_HOUSE_GLASS_MAGNIFYING = ThemeType.themedSlimefunItemStack(
@@ -1610,7 +1612,8 @@ public class CrystaStacks {
             "在该方块下的作物生长会变快",
             "仅主世界白天时有效",
             "",
-            ThemeType.CLICK_INFO.getColor() + "速度: " + ThemeType.PASSIVE.getColor() + "20 倍"
+            ThemeType.CLICK_INFO.getColor() + "每周期促生概率: " + ThemeType.PASSIVE.getColor() + "20%",
+            "命中时，下方目标作物生长 1 级"
         );
 
         TROPHY_STAND = ThemeType.themedSlimefunItemStack(
